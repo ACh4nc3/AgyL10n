@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Google Antigravity 모바일 다국어 현지화 LSPosed 모듈</string>
+    <string name="status_active">모듈 활성화됨</string>
+    <string name="status_inactive">LSPosed에서 활성화하세요</string>
+    <string name="status_disabled">현지화 일시 중지됨</string>
+    <string name="metric_languages">지원 언어</string>
+    <string name="metric_strings">번역 항목</string>
+    <string name="metric_target">대상 버전</string>
+    <string name="metric_not_installed">미설치</string>
+    <string name="section_language">표시 언어</string>
+    <string name="lang_auto">시스템 언어 따르기</string>
+    <string name="lang_auto_sub">자동 · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">원본 · 기본 제공</string>
+    <string name="option_sync_system">시스템 UI 언어 동기화</string>
+    <string name="menu_restart_agy">Antigravity 다시 시작</string>
+    <string name="menu_log_missing">미번역 키 기록</string>
+    <string name="menu_github">GitHub 저장소</string>
+    <string name="menu_about">AgyL10n 정보</string>
+    <string name="pill_switched">%1$s로 전환됨</string>
+    <string name="pill_restart">다시 시작</string>
+    <string name="pill_restarted">Antigravity를 다시 시작했습니다</string>
+    <string name="pill_restart_failed">Antigravity를 직접 다시 시작해 주세요</string>
+    <string name="pill_log_on">미번역 키 기록 켜짐</string>
+    <string name="pill_log_off">미번역 키 기록 꺼짐</string>
+    <string name="about_title">AgyL10n 정보</string>
+    <string name="about_body">Google Antigravity 모바일용 오픈소스 LSPosed 다국어 현지화 모듈입니다.\n\nAPK 수정이나 서명 손상 없이 리소스 이름 기반으로 Jetpack Compose 및 ICU 복수형을 네이티브 번역합니다.</string>
+    <string name="action_close">닫기</string>
+</resources>

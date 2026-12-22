@@ -1,0 +1,2 @@
+-keep class io.github.agyl10n.xposed.** { *; }
+-dontwarn de.robv.android.xposed.**

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>AgyL10n · Flagship UI Preview</title>
+<style>
+  :root {
+    --canvas: #F2F2F7;
+    --surface: #FFFFFF;
+    --recessed: #E9E9EF;
+    --text-primary: #111114;
+    --text-secondary: #6E6E73;
+    --text-muted: #9898A0;
+    --divider: #EAEAF0;
+    --accent: #007AFF;
+    --positive: #34C759;
+    --positive-soft: rgba(52,199,89,0.12);
+    --orb-bg: rgba(255,255,255,0.94);
+    --shadow: 0 8px 26px rgba(0,0,0,0.06);
+    --orb-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    --scrim: rgba(0,0,0,0.085);
+    --pill-bg: #1C1C1E;
+    --pill-text: #F5F5F7;
+  }
+  body.dark {
+    --canvas: #000000;
+    --surface: #1C1C1E;
+    --recessed: #2C2C2E;
+    --text-primary: #F5F5F7;
+    --text-secondary: #8E8E93;
+    --text-muted: #636366;
+    --divider: #2C2C2E;
+    --accent: #0A84FF;
+    --positive: #30D158;
+    --positive-soft: rgba(48,209,88,0.16);
+    --orb-bg: rgba(28,28,30,0.90);
+    --shadow: 0 6px 18px rgba(0,0,0,0.45);
+    --orb-shadow: 0 6px 18px rgba(0,0,0,0.55);
+    --scrim: rgba(0,0,0,0.28);
+    --pill-bg: #2C2C2E;
+    --pill-text: #F5F5F7;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    background: #18181b; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .phone {
+    position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    background: var(--canvas); color: var(--text-primary); box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+  }
+  .scroll {
+    height: 100%; overflow-y: auto; padding: 92px 18px 96px; display: flex; flex-direction: column; gap: 14px;
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 96px; padding: 30px 18px 0;
+    background: linear-gradient(180deg, var(--canvas) 0%, var(--canvas) 54%, color-mix(in srgb, var(--canvas) 55%, transparent) 82%, transparent 100%);
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none; z-index: 10;
+  }
+  .topbar-title {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 22px; font-weight: 600; letter-spacing: -0.3px;
+  }
+  .orb {
+    pointer-events: auto; width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--orb-bg); color: var(--text-primary); box-shadow: var(--orb-shadow);
+    display: grid; place-items: center; transition: transform 0.18s cubic-bezier(0.22,1,0.36,1);
+  }
+  .orb:active { transform: scale(0.90); }
+  .card {
+    background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between; padding: 16px 18px;
+  }
+  .status-left { display: flex; align-items: center; gap: 12px; font-size: 15.5px; font-weight: 500; }
+  .status-dot-wrap {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--positive-soft); display: grid; place-items: center;
+  }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--positive); }
+  .switch {
+    width: 48px; height: 28px; border-radius: 999px; background: var(--positive); position: relative;
+    border: none; cursor: pointer; transition: background 0.22s ease;
+  }
+  .switch.off { background: var(--recessed); }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 23px; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.22); transition: left 0.24s cubic-bezier(0.22,1,0.36,1);
+  }
+  .switch.off::after { left: 3px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .metric { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 15px 10px; text-align: center; }
+  .metric-val { font-size: 23px; font-weight: 700; letter-spacing: -0.6px; }
+  .metric-lbl { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
+  .section-lbl { font-size: 13px; font-weight: 500; color: var(--text-secondary); padding: 6px 14px 0; }
+  .lang-row {
+    height: 58px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; position: relative;
+  }
+  .lang-row + .lang-row::before {
+    content: ""; position: absolute; top: 0; left: 18px; right: 0; height: 0.6px; background: var(--divider);
+  }
+  .lang-name { font-size: 15px; font-weight: 400; }
+  .lang-row.active .lang-name { color: var(--accent); font-weight: 500; }
+  .lang-sub { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+  .check { color: var(--accent); opacity: 0; transition: opacity 0.18s; }
+  .lang-row.active .check { opacity: 1; }
+  .footer { text-align: center; font-size: 12px; color: var(--text-muted); padding: 14px 0 8px; }
+  .bottom-mist {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 76px; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--canvas) 58%, transparent) 38%, color-mix(in srgb, var(--canvas) 94%, transparent) 76%, var(--canvas) 100%);
+  }
+  .pill {
+    position: absolute; left: 50%; bottom: 24px; transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+    background: var(--pill-bg); color: var(--pill-text); border-radius: 999px; padding: 10px 8px 10px 18px;
+    display: flex; align-items: center; gap: 12px; font-size: 13.5px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    transition: all 0.26s cubic-bezier(0.22,1,0.36,1); z-index: 20; white-space: nowrap;
+  }
+  .pill.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .pill-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 6px 13px;
+    font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .scrim {
+    position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none;
+    transition: opacity 0.18s; z-index: 30;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .menu {
+    position: absolute; top: 30px; right: 18px; width: 228px; border-radius: 20px; padding: 6px 0;
+    background: var(--surface); box-shadow: 0 16px 40px rgba(0,0,0,0.20); z-index: 31;
+    transform-origin: 100% 0%; transform: scale(0.74); opacity: 0; pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.16s ease;
+  }
+  .menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+  .menu-item {
+    height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 12px; font-size: 14.5px; cursor: pointer;
+  }
+  .menu-div { height: 0.6px; margin: 0 14px; background: var(--divider); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <button class="orb" id="themeBtn" aria-label="Toggle theme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <div class="topbar-title">AgyL10n</div>
+    <button class="orb" id="menuBtn" aria-label="More">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18" r="1.8"/></svg>
+    </button>
+  </div>
+
+  <div class="scroll">
+    <div class="card">
+      <div class="status-row">
+        <div class="status-left"><span class="status-dot-wrap"><span class="status-dot"></span></span><span>模块已激活</span></div>
+        <button class="switch" id="masterSwitch"></button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-val">8</div><div class="metric-lbl">支持语言</div></div>
+      <div class="metric"><div class="metric-val">1,527</div><div class="metric-lbl">覆盖词条</div></div>
+      <div class="metric"><div class="metric-val">12.18</div><div class="metric-lbl">目标版本</div></div>
+    </div>
+
+    <div class="section-lbl">显示语言</div>
+    <div class="card" id="langList"></div>
+
+    <div class="card">
+      <div class="status-row">
+        <span style="font-size:15px">同步系统组件语言</span>
+        <button class="switch" id="syncSwitch" style="background:var(--accent)"></button>
+      </div>
+    </div>
+
+    <div class="footer">AgyL10n v1.0.0 · Antigravity 2026.12.18</div>
+  </div>
+
+  <div class="bottom-mist"></div>
+  <div class="pill" id="pill"><span id="pillText"></span><button class="pill-btn" id="pillBtn">重启生效</button></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="menu" id="menu">
+    <div class="menu-item" onclick="closeMenu(); showPill('已重启 Antigravity', false)">重启 Antigravity</div>
+    <div class="menu-div"></div>
+    <div class="menu-item" onclick="closeMenu(); showPill('已开启未翻译词条日志', false)">记录未翻译词条</div>
+    <div class="menu-div"></div>
+    <div class="menu-item" onclick="closeMenu()">GitHub 开源仓库</div>
+    <div class="menu-div"></div>
+    <div class="menu-item" onclick="closeMenu()">关于 AgyL10n</div>
+  </div>
+</div>
+<script>
+  const langs = [
+    ['auto', '跟随系统', '自动匹配 · 简体中文'],
+    ['zh-CN', '简体中文', 'Simplified Chinese · zh-CN'],
+    ['zh-TW', '繁體中文', 'Traditional Chinese · zh-TW'],
+    ['ja', '日本語', 'Japanese · ja'],
+    ['ko', '한국어', 'Korean · ko'],
+    ['es', 'Español', 'Spanish · es'],
+    ['de', 'Deutsch', 'German · de'],
+    ['fr', 'Français', 'French · fr'],
+    ['ru', 'Русский', 'Russian · ru'],
+    ['en', 'English', '原版语言 · 内置'],
+  ];
+  let active = 'zh-CN', pillTimer;
+  const list = document.getElementById('langList');
+  function render() {
+    list.innerHTML = langs.map(([code, name, sub]) => `
+      <div class="lang-row ${active===code?'active':''}" onclick="pick('${code}','${name}')">
+        <div><div class="lang-name">${name}</div><div class="lang-sub">${sub}</div></div>
+        <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+    `).join('');
+  }
+  function pick(code, name) { active = code; render(); showPill('已切换 · ' + name, true); }
+  function showPill(msg, action) {
+    document.getElementById('pillText').textContent = msg;
+    document.getElementById('pillBtn').style.display = action ? 'inline-block' : 'none';
+    const p = document.getElementById('pill'); p.classList.add('show');
+    clearTimeout(pillTimer); pillTimer = setTimeout(() => p.classList.remove('show'), 3200);
+  }
+  function closeMenu() { document.getElementById('scrim').classList.remove('open'); document.getElementById('menu').classList.remove('open'); }
+  document.getElementById('menuBtn').onclick = () => { document.getElementById('scrim').classList.add('open'); document.getElementById('menu').classList.add('open'); };
+  document.getElementById('scrim').onclick = closeMenu;
+  document.getElementById('themeBtn').onclick = () => document.body.classList.toggle('dark');
+  document.getElementById('masterSwitch').onclick = function() { this.classList.toggle('off'); };
+  document.getElementById('syncSwitch').onclick = function() { this.classList.toggle('off'); };
+  render();
+</script>
+</body>
+</html>

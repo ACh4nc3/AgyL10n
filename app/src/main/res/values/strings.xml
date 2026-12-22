@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Multi-language localization module for Google Antigravity Mobile (LSPosed)</string>
+    <string name="status_active">Module active</string>
+    <string name="status_inactive">Enable in LSPosed</string>
+    <string name="status_disabled">Localization paused</string>
+    <string name="metric_languages">Languages</string>
+    <string name="metric_strings">Entries</string>
+    <string name="metric_target">Target</string>
+    <string name="metric_not_installed">Missing</string>
+    <string name="section_language">Display Language</string>
+    <string name="lang_auto">Follow System</string>
+    <string name="lang_auto_sub">Auto · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">Original · Built-in</string>
+    <string name="option_sync_system">Sync system components</string>
+    <string name="menu_restart_agy">Restart Antigravity</string>
+    <string name="menu_log_missing">Log untranslated keys</string>
+    <string name="menu_github">GitHub Repository</string>
+    <string name="menu_about">About AgyL10n</string>
+    <string name="pill_switched">Switched to %1$s</string>
+    <string name="pill_restart">Restart</string>
+    <string name="pill_restarted">Antigravity restarted</string>
+    <string name="pill_restart_failed">Open Antigravity to apply</string>
+    <string name="pill_log_on">Missing-key log enabled</string>
+    <string name="pill_log_off">Missing-key log disabled</string>
+    <string name="about_title">AgyL10n</string>
+    <string name="about_body">Open-source LSPosed localization module for Google Antigravity Mobile.\n\nHooks Android Resources by un-obfuscated entry name with ICU plural support — zero APK modification, original signature preserved.</string>
+    <string name="action_close">Close</string>
+</resources>

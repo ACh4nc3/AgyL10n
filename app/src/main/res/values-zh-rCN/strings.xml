@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Google Antigravity 手机端多语言本地化 LSPosed 模块</string>
+    <string name="status_active">模块已激活</string>
+    <string name="status_inactive">等待 LSPosed 激活</string>
+    <string name="status_disabled">已暂停本地化</string>
+    <string name="metric_languages">支持语言</string>
+    <string name="metric_strings">覆盖词条</string>
+    <string name="metric_target">目标版本</string>
+    <string name="metric_not_installed">未安装</string>
+    <string name="section_language">显示语言</string>
+    <string name="lang_auto">跟随系统</string>
+    <string name="lang_auto_sub">自动匹配 · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">原版语言 · 内置</string>
+    <string name="option_sync_system">同步系统组件语言</string>
+    <string name="menu_restart_agy">重启 Antigravity</string>
+    <string name="menu_log_missing">记录未翻译词条</string>
+    <string name="menu_github">GitHub 开源仓库</string>
+    <string name="menu_about">关于 AgyL10n</string>
+    <string name="pill_switched">已切换 · %1$s</string>
+    <string name="pill_restart">重启生效</string>
+    <string name="pill_restarted">已重启 Antigravity</string>
+    <string name="pill_restart_failed">请手动重启 Antigravity</string>
+    <string name="pill_log_on">已开启未翻译词条日志</string>
+    <string name="pill_log_off">已关闭未翻译词条日志</string>
+    <string name="about_title">关于 AgyL10n</string>
+    <string name="about_body">面向 Google Antigravity 手机端的开源 LSPosed 多语言本地化模块。\n\n基于未混淆资源名实时映射文案，原生支持 Jetpack Compose 与 ICU 复数规则，不修改原安装包、不破坏官方签名。</string>
+    <string name="action_close">知道了</string>
+</resources>

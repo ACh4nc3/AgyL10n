@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Google Antigravity 行動版多語言在地化 LSPosed 模組</string>
+    <string name="status_active">模組已啟用</string>
+    <string name="status_inactive">等待 LSPosed 啟用</string>
+    <string name="status_disabled">已暫停在地化</string>
+    <string name="metric_languages">支援語言</string>
+    <string name="metric_strings">涵蓋詞條</string>
+    <string name="metric_target">目標版本</string>
+    <string name="metric_not_installed">未安裝</string>
+    <string name="section_language">顯示語言</string>
+    <string name="lang_auto">跟隨系統</string>
+    <string name="lang_auto_sub">自動對應 · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">原版語言 · 內建</string>
+    <string name="option_sync_system">同步系統元件語言</string>
+    <string name="menu_restart_agy">重新啟動 Antigravity</string>
+    <string name="menu_log_missing">記錄未翻譯詞條</string>
+    <string name="menu_github">GitHub 開源儲存庫</string>
+    <string name="menu_about">關於 AgyL10n</string>
+    <string name="pill_switched">已切換 · %1$s</string>
+    <string name="pill_restart">重啟生效</string>
+    <string name="pill_restarted">已重新啟動 Antigravity</string>
+    <string name="pill_restart_failed">請手動重啟 Antigravity</string>
+    <string name="pill_log_on">已開啟未翻譯詞條記錄</string>
+    <string name="pill_log_off">已關閉未翻譯詞條記錄</string>
+    <string name="about_title">關於 AgyL10n</string>
+    <string name="about_body">專為 Google Antigravity 行動版打造的開源 LSPosed 多語言在地化模組。\n\n透過未混淆資源名稱即時對應文案，原生支援 Jetpack Compose 與 ICU 複數規則，不修改原安裝檔、不破壞官方簽章。</string>
+    <string name="action_close">關閉</string>
+</resources>

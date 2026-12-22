@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Mehrsprachiges LSPosed-Lokalisierungsmodul für Google Antigravity Mobile</string>
+    <string name="status_active">Modul aktiv</string>
+    <string name="status_inactive">In LSPosed aktivieren</string>
+    <string name="status_disabled">Lokalisierung pausiert</string>
+    <string name="metric_languages">Sprachen</string>
+    <string name="metric_strings">Einträge</string>
+    <string name="metric_target">Zielversion</string>
+    <string name="metric_not_installed">Fehlt</string>
+    <string name="section_language">Anzeigesprache</string>
+    <string name="lang_auto">Systemsprache</string>
+    <string name="lang_auto_sub">Auto · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">Original · Integriert</string>
+    <string name="option_sync_system">Systemkomponenten angleichen</string>
+    <string name="menu_restart_agy">Antigravity neu starten</string>
+    <string name="menu_log_missing">Fehlende Schlüssel protokollieren</string>
+    <string name="menu_github">GitHub-Repository</string>
+    <string name="menu_about">Über AgyL10n</string>
+    <string name="pill_switched">Gewechselt zu %1$s</string>
+    <string name="pill_restart">Neu starten</string>
+    <string name="pill_restarted">Antigravity neu gestartet</string>
+    <string name="pill_restart_failed">Antigravity manuell neu starten</string>
+    <string name="pill_log_on">Schlüssel-Protokollierung aktiv</string>
+    <string name="pill_log_off">Schlüssel-Protokollierung aus</string>
+    <string name="about_title">Über AgyL10n</string>
+    <string name="about_body">Open-Source-LSPosed-Modul zur Lokalisierung von Google Antigravity Mobile.\n\nÜbersetzt Ressourcen anhand ihres Namens inklusive Jetpack Compose und ICU-Pluralformen ohne APK-Änderung.</string>
+    <string name="action_close">Schließen</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Многоязычный LSPosed-модуль локализации для Google Antigravity Mobile</string>
+    <string name="status_active">Модуль активен</string>
+    <string name="status_inactive">Включите в LSPosed</string>
+    <string name="status_disabled">Локализация на паузе</string>
+    <string name="metric_languages">Языков</string>
+    <string name="metric_strings">Строк</string>
+    <string name="metric_target">Версия</string>
+    <string name="metric_not_installed">Не найден</string>
+    <string name="section_language">Язык интерфейса</string>
+    <string name="lang_auto">Как в системе</string>
+    <string name="lang_auto_sub">Авто · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">Оригинал · Встроенный</string>
+    <string name="option_sync_system">Синхронизировать системный UI</string>
+    <string name="menu_restart_agy">Перезапустить Antigravity</string>
+    <string name="menu_log_missing">Лог непереведённых ключей</string>
+    <string name="menu_github">Репозиторий GitHub</string>
+    <string name="menu_about">О модуле AgyL10n</string>
+    <string name="pill_switched">Выбран: %1$s</string>
+    <string name="pill_restart">Перезапуск</string>
+    <string name="pill_restarted">Antigravity перезапущен</string>
+    <string name="pill_restart_failed">Перезапустите Antigravity вручную</string>
+    <string name="pill_log_on">Лог пропущенных ключей вкл.</string>
+    <string name="pill_log_off">Лог пропущенных ключей выкл.</string>
+    <string name="about_title">О модуле AgyL10n</string>
+    <string name="about_body">Открытый LSPosed-модуль локализации для Google Antigravity Mobile.\n\nПереводит ресурсы по имени с нативной поддержкой Jetpack Compose и правил множественного числа ICU без изменения APK.</string>
+    <string name="action_close">Закрыть</string>
+</resources>

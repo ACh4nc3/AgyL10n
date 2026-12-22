@@ -1,0 +1,22 @@
+{
+  "targetPackage": "com.google.android.apps.antigravity",
+  "targetVersion": "2026.12.18.1048586977",
+  "domainFiles": [
+    "conversation.json",
+    "projects_home.json",
+    "artifacts_markdown.json",
+    "composer_newrun_models.json",
+    "plugins_credentials_sandbox.json",
+    "settings_signin_remote.json"
+  ],
+  "locales": [
+    { "code": "zh-CN", "nativeName": "简体中文", "englishName": "Simplified Chinese", "bcp47": "zh-CN" },
+    { "code": "zh-TW", "nativeName": "繁體中文", "englishName": "Traditional Chinese", "bcp47": "zh-TW" },
+    { "code": "ja", "nativeName": "日本語", "englishName": "Japanese", "bcp47": "ja-JP" },
+    { "code": "ko", "nativeName": "한국어", "englishName": "Korean", "bcp47": "ko-KR" },
+    { "code": "es", "nativeName": "Español", "englishName": "Spanish", "bcp47": "es-ES" },
+    { "code": "de", "nativeName": "Deutsch", "englishName": "German", "bcp47": "de-DE" },
+    { "code": "fr", "nativeName": "Français", "englishName": "French", "bcp47": "fr-FR" },
+    { "code": "ru", "nativeName": "Русский", "englishName": "Russian", "bcp47": "ru-RU" }
+  ]
+}

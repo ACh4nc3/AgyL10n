@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Módulo LSPosed de localización multilingüe para Google Antigravity Mobile</string>
+    <string name="status_active">Módulo activo</string>
+    <string name="status_inactive">Activar en LSPosed</string>
+    <string name="status_disabled">Localización en pausa</string>
+    <string name="metric_languages">Idiomas</string>
+    <string name="metric_strings">Entradas</string>
+    <string name="metric_target">Objetivo</string>
+    <string name="metric_not_installed">No instalado</string>
+    <string name="section_language">Idioma de interfaz</string>
+    <string name="lang_auto">Seguir al sistema</string>
+    <string name="lang_auto_sub">Auto · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">Original · Integrado</string>
+    <string name="option_sync_system">Sincronizar componentes del sistema</string>
+    <string name="menu_restart_agy">Reiniciar Antigravity</string>
+    <string name="menu_log_missing">Registrar claves sin traducir</string>
+    <string name="menu_github">Repositorio en GitHub</string>
+    <string name="menu_about">Acerca de AgyL10n</string>
+    <string name="pill_switched">Cambiado a %1$s</string>
+    <string name="pill_restart">Reiniciar</string>
+    <string name="pill_restarted">Antigravity reiniciado</string>
+    <string name="pill_restart_failed">Reinicia Antigravity manualmente</string>
+    <string name="pill_log_on">Registro de claves activado</string>
+    <string name="pill_log_off">Registro de claves desactivado</string>
+    <string name="about_title">Acerca de AgyL10n</string>
+    <string name="about_body">Módulo LSPosed de código abierto para localizar Google Antigravity Mobile.\n\nTraduce recursos por nombre con soporte nativo para Jetpack Compose y plurales ICU sin modificar el APK original.</string>
+    <string name="action_close">Cerrar</string>
+</resources>

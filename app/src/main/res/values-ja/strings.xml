@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgyL10n</string>
+    <string name="xposed_description">Google Antigravity モバイル版 多言語ローカライズ LSPosed モジュール</string>
+    <string name="status_active">モジュール有効</string>
+    <string name="status_inactive">LSPosed で有効化してください</string>
+    <string name="status_disabled">ローカライズ一時停止</string>
+    <string name="metric_languages">対応言語</string>
+    <string name="metric_strings">翻訳項目</string>
+    <string name="metric_target">対象版</string>
+    <string name="metric_not_installed">未導入</string>
+    <string name="section_language">表示言語</string>
+    <string name="lang_auto">システムに従う</string>
+    <string name="lang_auto_sub">自動 · %1$s</string>
+    <string name="lang_original">English</string>
+    <string name="lang_original_sub">オリジナル · 標準</string>
+    <string name="option_sync_system">システム UI 言語を同期</string>
+    <string name="menu_restart_agy">Antigravity を再起動</string>
+    <string name="menu_log_missing">未翻訳キーを記録</string>
+    <string name="menu_github">GitHub リポジトリ</string>
+    <string name="menu_about">AgyL10n について</string>
+    <string name="pill_switched">%1$s に切替済み</string>
+    <string name="pill_restart">再起動</string>
+    <string name="pill_restarted">Antigravity を再起動しました</string>
+    <string name="pill_restart_failed">Antigravity を手動で再起動してください</string>
+    <string name="pill_log_on">未翻訳ログを有効にしました</string>
+    <string name="pill_log_off">未翻訳ログを無効にしました</string>
+    <string name="about_title">AgyL10n について</string>
+    <string name="about_body">Google Antigravity モバイル版向けのオープンソース LSPosed 多言語ローカライズモジュールです。\n\nAPK の改変や署名破壊を一切行わず、リソース名ベースで Jetpack Compose と ICU 複数形をネイティブ翻訳します。</string>
+    <string name="action_close">閉じる</string>
+</resources>
