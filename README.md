@@ -1,8 +1,16 @@
-# AgyL10n
-
 English | [简体中文](docs/README.zh-CN.md) | [繁體中文](docs/README.zh-TW.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Deutsch](docs/README.de.md) | [Français](docs/README.fr.md) | [Русский](docs/README.ru.md)
 
+# AgyL10n
+
+<img src="docs/icon.svg" width="76" height="76" alt="AgyL10n icon" />
+
 Multi-language localization LSPosed module for Google Antigravity Mobile (`com.google.android.apps.antigravity`).
+
+[![Release](https://img.shields.io/github/v/release/ACh4nc3/AgyL10n?style=flat-square&color=007AFF&label=Release)](https://github.com/ACh4nc3/AgyL10n/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ACh4nc3/AgyL10n/total?style=flat-square&color=34C759&label=Downloads)](https://github.com/ACh4nc3/AgyL10n/releases)
+[![Languages](https://img.shields.io/badge/Languages-8-0A84FF?style=flat-square)](#supported-languages)
+[![LSPosed](https://img.shields.io/badge/LSPosed-API%2093+-2C2C2E?style=flat-square)](#requirements)
+[![License](https://img.shields.io/github/license/ACh4nc3/AgyL10n?style=flat-square&color=FF9500&label=License)](LICENSE)
 
 ## Overview
 
