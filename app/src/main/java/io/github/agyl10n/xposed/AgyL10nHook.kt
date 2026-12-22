@@ -2,12 +2,11 @@ package io.github.agyl10n.xposed
 
 import android.app.Activity
 import android.app.Application
+import android.app.LocaleManager
 import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
 import android.os.Handler
@@ -42,7 +41,7 @@ class AgyL10nHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
     private val idToNameCache = ConcurrentHashMap<Int, String>(2048)
     private val loggedMissing = ConcurrentHashMap.newKeySet<String>()
     private val inHook = ThreadLocal.withInitial { false }
-    private val restartReceiverRegistered = AtomicBoolean(false)
+    private val appInitDone = AtomicBoolean(false)
 
     override fun initZygote(startupParam: IXposedHookZygoteInit.StartupParam) {
         moduleApkPath = startupParam.modulePath
@@ -51,32 +50,28 @@ class AgyL10nHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         if (lpparam.packageName != LocaleConfig.TARGET_PACKAGE) return
 
-        // Always register the self-restart receiver so AgyL10n can cold-restart Antigravity
-        // even when KernelSU/Magisk root has not been granted to the AgyL10n app itself.
-        hookRestartReceiver()
-
         val prefs = XSharedPreferences(LocaleConfig.MODULE_PACKAGE, LocaleConfig.PREFS_NAME)
         prefs.reload()
 
         val enabled = prefs.getBoolean(LocaleConfig.KEY_ENABLED, true)
-        if (!enabled) {
-            XposedBridge.log("$TAG: Disabled by user preference.")
-            return
-        }
-
         val configuredLang = prefs.getString(LocaleConfig.KEY_LANGUAGE, LocaleConfig.LANG_AUTO)
             ?: LocaleConfig.LANG_AUTO
         val syncSystemLocale = prefs.getBoolean(LocaleConfig.KEY_SYNC_SYSTEM_LOCALE, true)
         val logMissing = prefs.getBoolean(LocaleConfig.KEY_LOG_MISSING, false)
 
+        // Register self-restart receiver and sync system split locale via native Android 13+
+        // LocaleManager (never intercepts ContextWrapper.attachBaseContext or freezes uiMode).
+        hookApplicationInit(enabled, configuredLang, syncSystemLocale)
+
+        if (!enabled) {
+            XposedBridge.log("$TAG: Disabled by user preference.")
+            return
+        }
+
         val resolvedLang = if (configuredLang == LocaleConfig.LANG_AUTO) {
             LocaleConfig.resolveSystemLocaleCode(Locale.getDefault())
         } else {
             configuredLang
-        }
-
-        if (syncSystemLocale && configuredLang != LocaleConfig.LANG_AUTO) {
-            hookLocaleSync(LocaleConfig.toJavaLocale(resolvedLang))
         }
 
         if (resolvedLang == LocaleConfig.LANG_ENGLISH) {
@@ -101,7 +96,11 @@ class AgyL10nHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
         hookResources(store, logMissing)
     }
 
-    private fun hookRestartReceiver() {
+    private fun hookApplicationInit(
+        enabled: Boolean,
+        configuredLang: String,
+        syncSystemLocale: Boolean
+    ) {
         try {
             XposedHelpers.findAndHookMethod(
                 Application::class.java,
@@ -110,33 +109,10 @@ class AgyL10nHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val app = param.thisObject as? Application ?: return
                         if (app.packageName != LocaleConfig.TARGET_PACKAGE) return
-                        if (!restartReceiverRegistered.compareAndSet(false, true)) return
+                        if (!appInitDone.compareAndSet(false, true)) return
 
-                        val receiver = object : BroadcastReceiver() {
-                            override fun onReceive(context: Context?, intent: Intent?) {
-                                if (intent?.action != LocaleConfig.ACTION_RESTART_TARGET) return
-                                if (intent.getStringExtra(LocaleConfig.EXTRA_RESTART_TOKEN) != LocaleConfig.RESTART_TOKEN) {
-                                    return
-                                }
-                                resultCode = Activity.RESULT_OK
-                                Handler(Looper.getMainLooper()).postDelayed({
-                                    Process.killProcess(Process.myPid())
-                                    exitProcess(0)
-                                }, 80L)
-                            }
-                        }
-
-                        val filter = IntentFilter(LocaleConfig.ACTION_RESTART_TARGET)
-                        try {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                app.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
-                            } else {
-                                @Suppress("DEPRECATION")
-                                app.registerReceiver(receiver, filter)
-                            }
-                        } catch (t: Throwable) {
-                            XposedBridge.log("$TAG: Failed to register restart receiver: ${t.message}")
-                        }
+                        registerRestartReceiver(app)
+                        applyNativeAppLocale(app, enabled, configuredLang, syncSystemLocale)
                     }
                 }
             )
@@ -145,32 +121,53 @@ class AgyL10nHook : IXposedHookZygoteInit, IXposedHookLoadPackage {
         }
     }
 
-    private fun hookLocaleSync(targetLocale: Locale) {
-        try {
-            Locale.setDefault(targetLocale)
-            XposedHelpers.findAndHookMethod(
-                ContextWrapper::class.java,
-                "attachBaseContext",
-                Context::class.java,
-                object : XC_MethodHook() {
-                    override fun beforeHookedMethod(param: MethodHookParam) {
-                        val base = param.args[0] as? Context ?: return
-                        if (base.packageName != LocaleConfig.TARGET_PACKAGE) return
-                        try {
-                            Locale.setDefault(targetLocale)
-                            val config = Configuration(base.resources.configuration)
-                            val locales = LocaleList(targetLocale)
-                            LocaleList.setDefault(locales)
-                            config.setLocales(locales)
-                            param.args[0] = base.createConfigurationContext(config)
-                        } catch (_: Throwable) {
-                            // Never disrupt context attachment
-                        }
-                    }
+    private fun registerRestartReceiver(app: Application) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent?.action != LocaleConfig.ACTION_RESTART_TARGET) return
+                if (intent.getStringExtra(LocaleConfig.EXTRA_RESTART_TOKEN) != LocaleConfig.RESTART_TOKEN) {
+                    return
                 }
-            )
+                resultCode = Activity.RESULT_OK
+                Handler(Looper.getMainLooper()).postDelayed({
+                    Process.killProcess(Process.myPid())
+                    exitProcess(0)
+                }, 80L)
+            }
+        }
+
+        val filter = IntentFilter(LocaleConfig.ACTION_RESTART_TARGET)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                app.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
+            } else {
+                @Suppress("DEPRECATION")
+                app.registerReceiver(receiver, filter)
+            }
         } catch (t: Throwable) {
-            XposedBridge.log("$TAG: Locale sync hook failed: ${t.message}")
+            XposedBridge.log("$TAG: Failed to register restart receiver: ${t.message}")
+        }
+    }
+
+    private fun applyNativeAppLocale(
+        app: Application,
+        enabled: Boolean,
+        configuredLang: String,
+        syncSystemLocale: Boolean
+    ) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        try {
+            val lm = app.getSystemService(LocaleManager::class.java) ?: return
+            val desired = if (!enabled || !syncSystemLocale || configuredLang == LocaleConfig.LANG_AUTO) {
+                LocaleList.getEmptyLocaleList()
+            } else {
+                LocaleList(LocaleConfig.toJavaLocale(configuredLang))
+            }
+            if (lm.applicationLocales != desired) {
+                lm.applicationLocales = desired
+            }
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG: LocaleManager sync skipped: ${t.message}")
         }
     }
 
