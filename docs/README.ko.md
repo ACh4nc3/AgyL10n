@@ -1,4 +1,4 @@
-[English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md)
+[简体中文](../README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md)
 
 # AgyL10n
 
@@ -6,11 +6,12 @@
 
 Google Antigravity Mobile(`com.google.android.apps.antigravity`)용 다국어 현지화 LSPosed 모듈입니다.
 
-[![Release](https://img.shields.io/github/v/release/ACh4nc3/AgyL10n?style=flat-square&color=007AFF&label=Release)](https://github.com/ACh4nc3/AgyL10n/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ACh4nc3/AgyL10n/total?style=flat-square&color=34C759&label=Downloads)](https://github.com/ACh4nc3/AgyL10n/releases)
-[![Languages](https://img.shields.io/badge/Languages-8-0A84FF?style=flat-square)](../README.md#supported-languages)
-[![LSPosed](https://img.shields.io/badge/LSPosed-API%2093+-2C2C2E?style=flat-square)](../README.md#requirements)
-[![License](https://img.shields.io/github/license/ACh4nc3/AgyL10n?style=flat-square&color=FF9500&label=License)](../LICENSE)
+[![Release](https://img.shields.io/github/v/release/ACh4nc3/AgyL10n?logo=github&label=Release&color=007AFF)](https://github.com/ACh4nc3/AgyL10n/releases/latest)
+[![Telegram](https://img.shields.io/badge/Telegram-@MidzysNest-26A5E4?logo=telegram&logoColor=white)](https://t.me/MidzysNest)
+[![Downloads](https://img.shields.io/github/downloads/ACh4nc3/AgyL10n/total?logo=github&label=Downloads&color=34C759)](https://github.com/ACh4nc3/AgyL10n/releases)
+[![Languages](https://img.shields.io/badge/Languages-8-0A84FF?logo=googletranslate&logoColor=white)](../README.md#支持语言)
+[![LSPosed](https://img.shields.io/badge/LSPosed-API%2093+-2C2C2E?logo=android&logoColor=3DDC84)](../README.md#环境要求)
+[![License](https://img.shields.io/github/license/ACh4nc3/AgyL10n?logo=opensourceinitiative&logoColor=white&label=License&color=FF9500)](../LICENSE)
 
 ## 개요
 
