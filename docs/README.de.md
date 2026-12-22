@@ -1,8 +1,16 @@
-# AgyL10n
-
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | Deutsch | [Français](README.fr.md) | [Русский](README.ru.md)
 
+# AgyL10n
+
+<img src="icon.svg" width="76" height="76" alt="AgyL10n icon" />
+
 Mehrsprachiges LSPosed-Lokalisierungsmodul für Google Antigravity Mobile (`com.google.android.apps.antigravity`).
+
+[![Release](https://img.shields.io/github/v/release/ACh4nc3/AgyL10n?style=flat-square&color=007AFF&label=Release)](https://github.com/ACh4nc3/AgyL10n/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ACh4nc3/AgyL10n/total?style=flat-square&color=34C759&label=Downloads)](https://github.com/ACh4nc3/AgyL10n/releases)
+[![Languages](https://img.shields.io/badge/Languages-8-0A84FF?style=flat-square)](../README.md#supported-languages)
+[![LSPosed](https://img.shields.io/badge/LSPosed-API%2093+-2C2C2E?style=flat-square)](../README.md#requirements)
+[![License](https://img.shields.io/github/license/ACh4nc3/AgyL10n?style=flat-square&color=FF9500&label=License)](../LICENSE)
 
 ## Überblick
 
@@ -29,7 +37,7 @@ AgyL10n lokalisiert Google Antigravity Mobile zur Laufzeit, ohne die Original-AP
 
 ## Installation
 
-1. Lade `AgyL10n` aus den Releases herunter und installiere die APK.
+1. Lade `AgyL10n` aus den [Releases](https://github.com/ACh4nc3/AgyL10n/releases) herunter und installiere die APK.
 2. Öffne **LSPosed Manager → Module → AgyL10n**, aktiviere das Modul und prüfe, ob `com.google.android.apps.antigravity` im Geltungsbereich aktiviert ist.
 3. Öffne **AgyL10n**, wähle eine Sprache aus und starte Antigravity neu.
 

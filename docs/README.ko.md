@@ -1,8 +1,16 @@
-# AgyL10n
-
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md)
 
+# AgyL10n
+
+<img src="icon.svg" width="76" height="76" alt="AgyL10n icon" />
+
 Google Antigravity Mobile(`com.google.android.apps.antigravity`)용 다국어 현지화 LSPosed 모듈입니다.
+
+[![Release](https://img.shields.io/github/v/release/ACh4nc3/AgyL10n?style=flat-square&color=007AFF&label=Release)](https://github.com/ACh4nc3/AgyL10n/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ACh4nc3/AgyL10n/total?style=flat-square&color=34C759&label=Downloads)](https://github.com/ACh4nc3/AgyL10n/releases)
+[![Languages](https://img.shields.io/badge/Languages-8-0A84FF?style=flat-square)](../README.md#supported-languages)
+[![LSPosed](https://img.shields.io/badge/LSPosed-API%2093+-2C2C2E?style=flat-square)](../README.md#requirements)
+[![License](https://img.shields.io/github/license/ACh4nc3/AgyL10n?style=flat-square&color=FF9500&label=License)](../LICENSE)
 
 ## 개요
 
@@ -29,7 +37,7 @@ AgyL10n은 원본 APK를 수정하거나 재서명하지 않고 런타임에 리
 
 ## 설치 방법
 
-1. Releases에서 `AgyL10n` APK를 다운로드하여 설치합니다.
+1. [Releases](https://github.com/ACh4nc3/AgyL10n/releases)에서 `AgyL10n` APK를 다운로드하여 설치합니다.
 2. **LSPosed Manager → 모듈 → AgyL10n**을 활성화하고 적용 범위에 `com.google.android.apps.antigravity`가 선택되어 있는지 확인합니다.
 3. **AgyL10n**에서 언어를 선택한 뒤 Antigravity를 다시 시작합니다.
 
